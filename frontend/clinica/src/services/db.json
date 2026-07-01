@@ -150,6 +150,5 @@
       "results": "Lorem",
       "id": "1"
     }
-  ],
-  "$schema": "./node_modules/json-server/schema.json"
+  ]
 }
