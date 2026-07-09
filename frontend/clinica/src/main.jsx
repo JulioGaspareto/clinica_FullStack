@@ -17,9 +17,12 @@ import DashboardLayout from './layouts/DashboardLayout';
 import MedicalRecordList from './components/MedicalRecordList';
 import RegisterFormPatient from './components/RegisterFormPatient';
 import ConsultationForm from './components/ConsultationForm';
+<<<<<<< HEAD
+import MedicationStock from './pages/MedicationStock';
+=======
 import ExamsForm from './components/ExamsForm';
 import PatientDetails from './components/PatientDetails';
-import ExamsList from './components/ExamsList';
+>>>>>>> 1ccecb28413874b694481af40d37193c276be35c
 
 
 const router = createBrowserRouter([
@@ -39,10 +42,12 @@ const router = createBrowserRouter([
       { path: "/prontuarios", element: <MedicalRecordList /> },
       { path: "/pacientes", element: <RegisterFormPatient /> },
       { path: "/consultas", element: <ConsultationForm /> },
+<<<<<<< HEAD
+      { path: "/medicamentos", element: <MedicationStock /> },
+=======
       { path: "/exames", element: <ExamsForm /> },
-      { path: "/exames-list", element: <ExamsList /> },
-
       { path: "/paciente/:id", element: <PatientDetails /> },
+>>>>>>> 1ccecb28413874b694481af40d37193c276be35c
     ]
   }
 ]);

@@ -1,7 +1,6 @@
 import { useState, useEffect } from 'react'
 import axios from 'axios'
 import { FaCalendarPlus } from 'react-icons/fa'
-import apiClient from '../../../api/api'
 
 const ExamsCounter = () => {
     const [examCounter, setExamCounter] = useState(0)
@@ -9,8 +8,8 @@ const ExamsCounter = () => {
     useEffect(() => {
         const fetchExams = async () => {
             try {
-                const response = await apiClient.get('/exames?pagina=1&limite=10')
-                setExamCounter(response.data.total)
+                const response = await axios.get('http://localhost:3000/exams')
+                setExamCounter(response.data.length)
             } catch (error) {
                 console.error("Erro ao obter dados do pacientes", error)
             }

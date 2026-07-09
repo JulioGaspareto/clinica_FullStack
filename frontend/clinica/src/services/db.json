@@ -19,6 +19,11 @@
       "email": "luciano3@gmail.com",
       "password": "asdf1234",
       "id": "GBMuy9BRnQc"
+    },
+    {
+      "email": "julio_gaspareto@estudante.sesisenai.org.br",
+      "password": "Julio12345",
+      "id": "UPxyR2hE6O0"
     }
   ],
   "patients": [
@@ -105,6 +110,34 @@
         "reference": ""
       },
       "id": "6f75s8MTF7g"
+    },
+    {
+      "fullName": "fsdafsd",
+      "gender": "masculino",
+      "birthdate": "2026-06-24",
+      "cpf": "656.555.555-55",
+      "rg": "5215",
+      "maritalStatus": "solteiro(a)",
+      "phone": "(15) 11515-1515",
+      "email": "hjfkadfh@gmial.com",
+      "birthplace": "dlafd",
+      "emergencyContact": "(15) 15151-5151",
+      "allergies": "fasdfa",
+      "specialCare": "fdsfkas",
+      "healthInsurance": "kdsfasdfk",
+      "insuranceNumber": "151515",
+      "insuranceValidity": "2026-06-27",
+      "address": {
+        "cep": "88054-633",
+        "city": "Florianópolis",
+        "state": "SC",
+        "street": "Servidão Manoel Monteiro",
+        "number": "60",
+        "complement": "casa",
+        "neighborhood": "Canasvieiras",
+        "reference": "dasdf"
+      },
+      "id": "Ucp1QCftMSY"
     }
   ],
   "consults": [
@@ -150,5 +183,29 @@
       "results": "Lorem",
       "id": "1"
     }
-  ]
+  ],
+  "medications": [
+    {
+      "id": "1",
+      "name": "Paracetamol",
+      "brand": "Tylenol",
+      "manufacturer": "Johnson & Johnson",
+      "expirationDate": "2026-12-31"
+    },
+    {
+      "id": "2",
+      "name": "Ibuprofeno",
+      "brand": "Advil",
+      "manufacturer": "Pfizer",
+      "expirationDate": "2027-05-20"
+    },
+    {
+      "name": "Afroxa cu ",
+      "brand": "RibeiroNarco",
+      "manufacturer": "Ribeiro",
+      "expirationDate": "12321-03-12",
+      "id": "QatSWPVX6SQ"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
 }

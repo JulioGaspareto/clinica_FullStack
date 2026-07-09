@@ -9,7 +9,8 @@ import {
 import {
     FaUserPlus,
     FaListAlt,
-    FaCalendarCheck
+    FaCalendarCheck,
+    FaPills
 } from 'react-icons/fa'
 
 import { useAuth } from '../../contexts/AuthContext'
@@ -132,14 +133,14 @@ const SideMenu = () => {
                     </li>
                     <li>
                         <NavLink
-                            to="/exames-list"
+                            to="/medicamentos"
                             className={({ isActive }) =>
                                 `flex gap-2 hover:text-cyan-300 ${isActive ? "text-cyan-300" : "text-white"
                                 }`
                             }
                         >
-                            <FaListAlt size={20} />
-                            {!isCollapsed && <span>Lista de exames</span>}
+                            <FaPills size={20} />
+                            {!isCollapsed && <span>Medicamentos</span>}
                         </NavLink>
 
                     </li>

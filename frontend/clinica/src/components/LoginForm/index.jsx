@@ -12,7 +12,6 @@ import { useAuth } from '../../contexts/AuthContext'
 // Modal
 import Modal from '../Modal'
 import RegisterUser from '../RegisterUser'
-import apiClient from '../../api/api'
 
 const LoginForm = () => {
     const [email, setEmail] = useState("")
@@ -39,12 +38,11 @@ const LoginForm = () => {
         e.preventDefault()
 
         try {
-            const response = await apiClient.post('/login', {
-                email, senha: password
+            const response = await axios.get('http://localhost:3000/users', {
+                params: { email, password }
             })
 
             console.log("response", response)
-
             // console.log("params", params)
 
             if (response.data.length === 0) {
@@ -54,9 +52,6 @@ const LoginForm = () => {
                 });
                 return;
             }
-
-            localStorage.setItem("accessToken", response?.data?.accessToken)
-            localStorage.setItem("refreshToken", response?.data?.refreshToken)
 
             login(email)
 
@@ -98,7 +93,7 @@ const LoginForm = () => {
                     <input
                         type='password'
                         id='password'
-                        // minLength={8}
+                        minLength={8}
                         value={password}
                         onChange={(e) => setPassword(e.target.value)}
                         required
