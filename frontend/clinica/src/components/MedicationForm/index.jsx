@@ -9,22 +9,22 @@ function MedicationForm({ medication, onSubmit, onClose, isSaving }) {
     })
 
     useEffect(() => {
-        if (medication) {
-            setFormData({
-                name: medication.name || "",
-                brand: medication.brand || "",
-                manufacturer: medication.manufacturer || "",
-                expirationDate: medication.expirationDate || ""
-            })
-        } else {
-            setFormData({
-                name: "",
-                brand: "",
-                manufacturer: "",
-                expirationDate: ""
-            })
-        }
-    }, [medication])
+    if (medication) {
+        setFormData({
+            name: medication.name || "",
+            brand: medication.brand || "",
+            manufacturer: medication.manufacturer || "",
+            expirationDate: medication.expirationDate ? medication.expirationDate.split("T")[0] : ""
+        })
+    } else {
+        setFormData({
+            name: "",
+            brand: "",
+            manufacturer: "",
+            expirationDate: ""
+        })
+    }
+}, [medication])
 
     const handleInputChange = (e) => {
         const { name, value } = e.target
@@ -115,7 +115,7 @@ function MedicationForm({ medication, onSubmit, onClose, isSaving }) {
                 </button>
                 <button
                     type="submit"
-                    className="px-4 py-2 bg-cyan-700 text-white rounded-lg hover:bg-cyan-600 cursor-pointer flex items-center justify-center min-w-[80px]"
+                    className="px-4 py-2 bg-cyan-700 text-white rounded-lg hover:bg-cyan-600 cursor-pointer flex items-center justify-center min-w-80px"
                     disabled={isSaving}
                 >
                     {isSaving ? "Salvando..." : "Salvar"}

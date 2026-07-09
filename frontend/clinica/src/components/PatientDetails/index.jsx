@@ -158,9 +158,8 @@ const handleExportPDF = () => {
       // separado: se ela falhar, a tela continua mostrando paciente e consultas
       // normalmente, só a lista de exames fica vazia.
       try {
-        const examsRes = await axios.get(`http://localhost:3000/exams`)
-        const filteredExams = examsRes.data.filter((e) => e.patientId === id)
-        setExams(filteredExams)
+       const examsRes = await api.get(`/exams?patientId=${id}`)
+setExams(examsRes.data)
       } catch (error) {
         console.error('Erro ao obter os exames do paciente (rota ainda não integrada):', error)
         setExams([])
@@ -220,7 +219,7 @@ const handleExportPDF = () => {
     try {
       if (!editingExam) return
       const updatedExam = { ...editingExam, ...editExamData }
-      await axios.put(`http://localhost:3000/exams/${editingExam.id}`, updatedExam)
+    await api.put(`/exams/${editingExam.id}`, updatedExam)
       setExams((prev) => prev.map((exam) => (exam.id === editingExam.id ? updatedExam : exam)))
       toast.success('Exame atualizado com sucesso!')
       setIsEditingExam(false)
@@ -232,7 +231,7 @@ const handleExportPDF = () => {
 
   const handleDeleteExam = async (examId) => {
     try {
-      await axios.delete(`http://localhost:3000/exams/${examId}`)
+     await api.delete(`/exams/${examId}`)
       setExams((prev) => prev.filter((e) => e.id !== examId))
       toast.success('Exame excluído com sucesso!')
     } catch {

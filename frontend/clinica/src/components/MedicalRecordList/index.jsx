@@ -9,7 +9,7 @@ const MedicalRecordList = () => {
   useEffect(() => {
     const fetchPatients = async () => {
       try {
-        const response = await axios.get("http://localhost:3000/patients");
+        const response = await api.get("/patients");
         setPatients(response.data);
       } catch (error) {
         console.error("Erro ao obter dados dos pacientes:", error);
