@@ -4,6 +4,10 @@ import cors from "cors"
 import { authRouter } from './routes/auth';
 import { usuarioRouter } from './routes/usuario';
 import { exameRouter } from './routes/exame';
+import { pacienteRouter } from './routes/paciente';
+import { consultaRouter } from './routes/consulta';
+import { medicamentoRouter } from './routes/medicamento';
+import { examePacienteRouter } from './routes/examePaciente';
 
 const app = express();
 app.use(express.json())
@@ -17,11 +21,14 @@ app.get('/', (req, res) => {
 
 app.use(authRouter)
 
-//midleware de autenticação
 app.use(auth)
 
 app.use(usuarioRouter)
 app.use(exameRouter)
+app.use(pacienteRouter)
+app.use(consultaRouter)
+app.use(medicamentoRouter)
+app.use(examePacienteRouter)
 
 app.listen(port, () => {
   console.log("Servidor ta de pé :p")

@@ -56,3 +56,23 @@ export type Exame = Prisma.ExameModel
  * 
  */
 export type Token = Prisma.TokenModel
+/**
+ * Model Paciente
+ * 
+ */
+export type Paciente = Prisma.PacienteModel
+/**
+ * Model Consulta
+ * 
+ */
+export type Consulta = Prisma.ConsultaModel
+/**
+ * Model Medicamento
+ * 
+ */
+export type Medicamento = Prisma.MedicamentoModel
+/**
+ * Model ExamePaciente
+ * 
+ */
+export type ExamePaciente = Prisma.ExamePacienteModel

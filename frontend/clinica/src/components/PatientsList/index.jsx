@@ -1,12 +1,12 @@
 import { useState, useEffect } from "react"
-import axios from "axios"
+import api from "../../services/api"
 import { FaUserAlt } from 'react-icons/fa'
 import { Link } from "react-router"
 
 const PatientsList = () => {
     const [patients, setPatients] = useState([])
     const [searchTerm, setSearchTerm] = useState("")
-    const [searchField, setSearchField] = useState("all") // campo selecionado no filtro
+    const [searchField, setSearchField] = useState("all")
     const [ages, setAges] = useState({})
 
     const calculateAge = (birthdate) => {
@@ -24,7 +24,7 @@ const PatientsList = () => {
     useEffect(() => {
         const fetchPatients = async () => {
             try {
-                const response = await axios.get("http://localhost:3000/patients")
+                const response = await api.get("/patients")
                 if (!response) return
 
                 const patientsData = response.data
@@ -43,9 +43,6 @@ const PatientsList = () => {
         fetchPatients()
     }, [])
 
-    // Decide em qual campo do paciente buscar baseado no que foi selecionado no select.
-    // Quando searchField é "all", junta nome + email + telefone num texto só (comportamento original).
-    // Nos outros casos, busca só no campo específico selecionado.
     const filteredPatients = patients.filter((patient) => {
         const term = searchTerm.toLowerCase()
 
@@ -77,14 +74,12 @@ const PatientsList = () => {
                 Informações Rápidas de Pacientes
             </h2>
 
-            {/* Campo de busca avançada */}
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-4 gap-3">
                 <label htmlFor="search" className="text-gray-700 font-medium">
                     Buscar Paciente:
                 </label>
 
                 <div className="flex gap-2 w-full sm:w-auto">
-                    {/* Select para escolher o campo de busca */}
                     <select
                         value={searchField}
                         onChange={(e) => setSearchField(e.target.value)}
@@ -96,7 +91,6 @@ const PatientsList = () => {
                         <option value="phone">Telefone</option>
                     </select>
 
-                    {/* Input de texto */}
                     <input
                         type="text"
                         id="search"
@@ -113,7 +107,6 @@ const PatientsList = () => {
                 </div>
             </div>
 
-            {/* Lista de pacientes */}
             {filteredPatients.length > 0 ? (
                 <ul className="divide-y divide-gray-200">
                     {filteredPatients.map((patient) => (

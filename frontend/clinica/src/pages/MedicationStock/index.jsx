@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react'
-import axios from 'axios'
+import api from '../../services/api'
 import { toast } from 'react-toastify'
 import { FaPills, FaPlus, FaEdit, FaTrashAlt } from 'react-icons/fa'
 import Modal from '../../components/Modal'
@@ -14,7 +14,7 @@ const MedicationStock = () => {
 
     const fetchMedications = async () => {
         try {
-            const response = await axios.get("http://localhost:3000/medications")
+            const response = await api.get("/medications")
             setMedications(response.data)
         } catch (error) {
             console.error("Erro ao carregar o estoque de medicamentos", error)
@@ -61,15 +61,13 @@ const MedicationStock = () => {
         setIsSaving(true)
         try {
             if (selectedMedication) {
-                // Edit mode
-                await axios.put(`http://localhost:3000/medications/${selectedMedication.id}`, formData)
+                await api.put(`/medications/${selectedMedication.id}`, formData)
                 toast.success("Medicamento atualizado com sucesso!", {
                     autoClose: 2000,
                     hideProgressBar: true
                 })
             } else {
-                // Add mode
-                await axios.post("http://localhost:3000/medications", formData)
+                await api.post("/medications", formData)
                 toast.success("Medicamento cadastrado com sucesso!", {
                     autoClose: 2000,
                     hideProgressBar: true
@@ -91,7 +89,7 @@ const MedicationStock = () => {
     const handleDelete = async (id, name) => {
         if (window.confirm(`Tem certeza que deseja excluir o medicamento ${name}?`)) {
             try {
-                await axios.delete(`http://localhost:3000/medications/${id}`)
+                await api.delete(`/medications/${id}`)
                 toast.success("Medicamento excluído com sucesso!", {
                     autoClose: 2000,
                     hideProgressBar: true
@@ -120,8 +118,7 @@ const MedicationStock = () => {
         if (!dateString) return null
         const today = new Date()
         today.setHours(0, 0, 0, 0)
-        
-        // Parse dateString correctly without timezone offsets causing issues
+
         const [year, month, day] = dateString.split("-").map(Number)
         const expDate = new Date(year, month - 1, day)
 
@@ -158,7 +155,6 @@ const MedicationStock = () => {
                 </button>
             </div>
 
-            {/* Filtros e Busca */}
             <div className="mb-6 flex flex-col sm:flex-row gap-3 items-center justify-between">
                 <div className="w-full sm:w-80">
                     <input
@@ -174,7 +170,6 @@ const MedicationStock = () => {
                 </div>
             </div>
 
-            {/* Listagem */}
             <div className="overflow-x-auto border rounded-xl">
                 <table className="w-full text-sm text-left text-gray-500">
                     <thead className="text-xs text-cyan-800 uppercase bg-gray-50 border-b">
@@ -227,7 +222,6 @@ const MedicationStock = () => {
                 </table>
             </div>
 
-            {/* Modal */}
             <Modal isOpen={isModalOpen} onClose={handleCloseModal}>
                 <h2 className="text-xl font-bold mb-4 text-cyan-800">
                     {selectedMedication ? "Editar Medicamento" : "Cadastrar Novo Medicamento"}

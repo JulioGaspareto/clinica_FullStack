@@ -57,3 +57,81 @@ model Token {
 
   @@map("token")
 }
+
+model Paciente {
+  id      Int    @id @default(autoincrement())
+
+  fullName      String
+  gender        String
+  birthdate     DateTime
+  cpf           String    @unique
+  rg            String?
+  maritalStatus String?
+  phone         String?
+  email         String?
+  birthplace    String?
+
+  emergencyContact String?
+  allergies         String?
+  specialCare       String?
+
+  healthInsurance   String?
+  insuranceNumber   String?
+  insuranceValidity DateTime?
+
+  cep          String?
+  city         String?
+  state        String?
+  street       String?
+  number       String?
+  complement   String?
+  neighborhood String?
+  reference    String?
+
+  consultas Consulta[]
+  examesPaciente ExamePaciente[]
+
+  @@map("paciente")
+}
+
+model Consulta {
+  id                Int      @id @default(autoincrement())
+  reason            String
+  date              DateTime
+  time              String
+  description       String?
+  medication        String?
+  dosagePrecautions String?
+
+  pacienteId Int
+  paciente   Paciente @relation(fields: [pacienteId], references: [id])
+
+  @@map("consulta")
+}
+
+model Medicamento {
+  id             Int      @id @default(autoincrement())
+  name           String
+  brand          String
+  manufacturer   String
+  expirationDate DateTime
+
+  @@map("medicamento")
+}
+
+
+model ExamePaciente {
+  id          Int      @id @default(autoincrement())
+  name        String
+  date        DateTime
+  time        String
+  type        String
+  laboratory  String?
+  documentUrl String?
+  results     String?
+
+  pacienteId Int
+  paciente   Paciente @relation(fields: [pacienteId], references: [id])
+
+  @@map("exame_paciente")
+}

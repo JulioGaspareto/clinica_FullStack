@@ -53,7 +53,11 @@ export const AnyNull = runtime.AnyNull
 export const ModelName = {
   Usuario: 'Usuario',
   Exame: 'Exame',
-  Token: 'Token'
+  Token: 'Token',
+  Paciente: 'Paciente',
+  Consulta: 'Consulta',
+  Medicamento: 'Medicamento',
+  ExamePaciente: 'ExamePaciente'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -105,6 +109,76 @@ export const TokenScalarFieldEnum = {
 } as const
 
 export type TokenScalarFieldEnum = (typeof TokenScalarFieldEnum)[keyof typeof TokenScalarFieldEnum]
+
+
+export const PacienteScalarFieldEnum = {
+  id: 'id',
+  fullName: 'fullName',
+  gender: 'gender',
+  birthdate: 'birthdate',
+  cpf: 'cpf',
+  rg: 'rg',
+  maritalStatus: 'maritalStatus',
+  phone: 'phone',
+  email: 'email',
+  birthplace: 'birthplace',
+  emergencyContact: 'emergencyContact',
+  allergies: 'allergies',
+  specialCare: 'specialCare',
+  healthInsurance: 'healthInsurance',
+  insuranceNumber: 'insuranceNumber',
+  insuranceValidity: 'insuranceValidity',
+  cep: 'cep',
+  city: 'city',
+  state: 'state',
+  street: 'street',
+  number: 'number',
+  complement: 'complement',
+  neighborhood: 'neighborhood',
+  reference: 'reference'
+} as const
+
+export type PacienteScalarFieldEnum = (typeof PacienteScalarFieldEnum)[keyof typeof PacienteScalarFieldEnum]
+
+
+export const ConsultaScalarFieldEnum = {
+  id: 'id',
+  reason: 'reason',
+  date: 'date',
+  time: 'time',
+  description: 'description',
+  medication: 'medication',
+  dosagePrecautions: 'dosagePrecautions',
+  pacienteId: 'pacienteId'
+} as const
+
+export type ConsultaScalarFieldEnum = (typeof ConsultaScalarFieldEnum)[keyof typeof ConsultaScalarFieldEnum]
+
+
+export const MedicamentoScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  brand: 'brand',
+  manufacturer: 'manufacturer',
+  expirationDate: 'expirationDate'
+} as const
+
+export type MedicamentoScalarFieldEnum = (typeof MedicamentoScalarFieldEnum)[keyof typeof MedicamentoScalarFieldEnum]
+
+
+export const ExamePacienteScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  date: 'date',
+  time: 'time',
+  type: 'type',
+  laboratory: 'laboratory',
+  documentUrl: 'documentUrl',
+  results: 'results',
+  pacienteId: 'pacienteId'
+} as const
+
+export type ExamePacienteScalarFieldEnum = (typeof ExamePacienteScalarFieldEnum)[keyof typeof ExamePacienteScalarFieldEnum]
 
 
 export const SortOrder = {

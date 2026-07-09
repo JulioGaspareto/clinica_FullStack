@@ -4,7 +4,10 @@ import { toast } from 'react-toastify'
 
 import { useNavigate } from 'react-router'
 
-import axios from 'axios'
+// Antes: import axios from 'axios'
+// Agora usamos a instância central "api", que já manda o token automaticamente
+// (não que o login precise de token, mas é bom manter o padrão em todo lugar).
+import api from '../../services/api'
 
 // Contexto
 import { useAuth } from '../../contexts/AuthContext'
@@ -22,54 +25,60 @@ const LoginForm = () => {
     const { login, user } = useAuth()
 
     // controle do modal
-
     const [isModalOpen, setIsModalOpen] = useState(false)
 
     // autenticação do usuário (verificação)
-
     useEffect(() => {
         if (user) {
             navigate('/dashboard')
         }
     }, [user, navigate])
 
-    //validação de login
+    // validação de login
     const handleLogin = async (e) => {
         e.preventDefault()
 
         try {
-            const response = await axios.get('http://localhost:3000/users', {
-                params: { email, password }
+            // O backend real (AuthController.logar / routes/auth.ts) espera
+            // um POST em /login com o corpo { email, senha }.
+            // Repare que o campo se chama "senha" (em português), não "password" -
+            // é assim que o AuthService e o Prisma (model Usuario) esperam receber.
+            const response = await api.post('/login', {
+                email,
+                senha: password
             })
 
             console.log("response", response)
-            // console.log("params", params)
 
-            if (response.data.length === 0) {
-                toast.error('Usuário não encontrado. Verifique o email e senha', {
-                    autoClose: 3000,
-                    hideProgressBar: true
-                });
-                return;
-            }
-
-            login(email)
+            // Se deu certo, o backend responde com:
+            // { message, accessToken, refreshToken }
+            // Guardamos os dois tokens através do AuthContext.
+            login({
+                accessToken: response.data.accessToken,
+                refreshToken: response.data.refreshToken
+            })
 
             toast.success('Login realizado com sucesso!', {
                 autoClose: 2000
             })
 
-            setTimeout(() => navigate('/dashboard', 2000))
+            navigate('/dashboard')
 
         } catch (error) {
             console.error('Erro ao verificar usuário', error)
-            toast.error('Erro ao conectar com o servidor', {
+
+            // Quando as credenciais estão erradas, o backend lança um erro
+            // ("Credenciais inválidas") que o AuthController devolve com status 404
+            // no formato { error: "Credenciais inválidas" }.
+            // Se o servidor estiver fora do ar, error.response nem existe -
+            // por isso o "?." e o texto genérico de fallback.
+            const mensagem = error.response?.data?.error || 'Erro ao conectar com o servidor'
+
+            toast.error(mensagem, {
                 autoClose: 3000
             })
         }
     }
-
-
 
     return (
         <div className='max-w-md mx-auto mt-10 bg-white p-8 rounded-xl shadow-lg'>
@@ -120,11 +129,8 @@ const LoginForm = () => {
             </div>
 
             <Modal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)}>
-                <RegisterUser />
+                <RegisterUser onSuccess={() => setIsModalOpen(false)} />
             </Modal>
-
-
-
 
         </div>
     )

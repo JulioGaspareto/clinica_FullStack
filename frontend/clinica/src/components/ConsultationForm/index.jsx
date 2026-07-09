@@ -30,7 +30,7 @@ function ConsultationForm() {
     useEffect(() => {
         const fetchPatients = async () => {
             try {
-                const response = await axios.get("http://localhost:3000/patients")
+                const response = await api.get("/patients")
                 setPatients(response.data)
             } catch (error) {
                 console.error("Erro ao obter dados dos pacientes", error)
@@ -102,7 +102,7 @@ function ConsultationForm() {
                 ...formData
             }
 
-            await axios.post("http://localhost:3000/consults", dataToSave)
+          await api.post("/consults", dataToSave)
 
             toast.success("Consulta cadastrada com sucesso!", {
                 autoClose: 2000,

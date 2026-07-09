@@ -11,4 +11,8 @@
 export type * from './models/Usuario'
 export type * from './models/Exame'
 export type * from './models/Token'
+export type * from './models/Paciente'
+export type * from './models/Consulta'
+export type * from './models/Medicamento'
+export type * from './models/ExamePaciente'
 export type * from './commonInputTypes'

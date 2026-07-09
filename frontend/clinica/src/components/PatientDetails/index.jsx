@@ -1,5 +1,6 @@
 import { useState, useEffect, useMemo, useRef } from 'react'
 import axios from 'axios'
+import api from '../../services/api'
 import { useParams, Link } from 'react-router'
 import { toast } from 'react-toastify'
 import jsPDF from 'jspdf'
@@ -36,7 +37,6 @@ const handleExportPDF = () => {
   const lineHeight = 7
   let y = 20
 
-  // função auxiliar que adiciona uma nova página se o conteúdo ultrapassar o limite
   const checkNewPage = () => {
     if (y > 270) {
       pdf.addPage()
@@ -44,13 +44,11 @@ const handleExportPDF = () => {
     }
   }
 
-  // cabeçalho
   pdf.setFontSize(18)
   pdf.setTextColor(0, 128, 128)
   pdf.text('Prontuário do Paciente', margin, y)
   y += 10
 
-  // dados do paciente
   pdf.setFontSize(13)
   pdf.setTextColor(30, 30, 30)
   pdf.text(`Nome: ${patient.fullName || '-'}`, margin, y); y += lineHeight
@@ -58,12 +56,10 @@ const handleExportPDF = () => {
   pdf.text(`Alergias: ${patient.allergies || '-'}`, margin, y); y += lineHeight
   y += 4
 
-  // linha divisória
   pdf.setDrawColor(0, 128, 128)
   pdf.line(margin, y, pageWidth - margin, y)
   y += 8
 
-  // consultas
   pdf.setFontSize(14)
   pdf.setTextColor(0, 128, 128)
   pdf.text('Histórico de Consultas', margin, y)
@@ -91,7 +87,6 @@ const handleExportPDF = () => {
   pdf.line(margin, y, pageWidth - margin, y)
   y += 8
 
-  // exames
   pdf.setFontSize(14)
   pdf.setTextColor(0, 128, 128)
   pdf.text('Histórico de Exames', margin, y)
@@ -146,22 +141,32 @@ const handleExportPDF = () => {
   useEffect(() => {
     const fetchPatientDetails = async () => {
       try {
-        const patientRes = await axios.get(`http://localhost:3000/patients/${id}`)
-        const consultsRes = await axios.get(`http://localhost:3000/consults`)
-        const examsRes = await axios.get(`http://localhost:3000/exams`)
-
-        const filteredConsults = consultsRes.data.filter((c) => c.patientId === id)
-        const filteredExams = examsRes.data.filter((e) => e.patientId === id)
+        const patientRes = await api.get(`/patients/${id}`)
+        const consultsRes = await api.get(`/consults?patientId=${id}`)
 
         setPatient(patientRes.data)
-        setConsults(filteredConsults)
-        setExams(filteredExams)
+        setConsults(consultsRes.data)
       } catch (error) {
         console.error('Erro ao obter os detalhes do paciente:', error)
         toast.error('Erro ao carregar os dados do paciente!')
-      } finally {
         setLoading(false)
+        return
       }
+
+      // A rota de exames ainda não existe no backend real (isso é a próxima
+      // frente que vamos integrar), então isolamos essa busca num try/catch
+      // separado: se ela falhar, a tela continua mostrando paciente e consultas
+      // normalmente, só a lista de exames fica vazia.
+      try {
+        const examsRes = await axios.get(`http://localhost:3000/exams`)
+        const filteredExams = examsRes.data.filter((e) => e.patientId === id)
+        setExams(filteredExams)
+      } catch (error) {
+        console.error('Erro ao obter os exames do paciente (rota ainda não integrada):', error)
+        setExams([])
+      }
+
+      setLoading(false)
     }
     fetchPatientDetails()
   }, [id])
@@ -181,7 +186,7 @@ const handleExportPDF = () => {
     try {
       if (!editingConsult) return
       const updatedConsult = { ...editingConsult, ...editConsultData }
-      await axios.put(`http://localhost:3000/consults/${editingConsult.id}`, updatedConsult)
+      await api.put(`/consults/${editingConsult.id}`, updatedConsult)
       setConsults((prev) => prev.map((c) => (c.id === editingConsult.id ? updatedConsult : c)))
       toast.success('Consulta atualizada com sucesso!')
       setIsEditingConsult(false)
@@ -193,7 +198,7 @@ const handleExportPDF = () => {
 
   const handleDeleteConsult = async (consultId) => {
     try {
-      await axios.delete(`http://localhost:3000/consults/${consultId}`)
+      await api.delete(`/consults/${consultId}`)
       setConsults((prev) => prev.filter((c) => c.id !== consultId))
       toast.success('Consulta excluída com sucesso!')
     } catch {
@@ -240,7 +245,6 @@ const handleExportPDF = () => {
   return (
     <section className="p-6 max-w-5xl mx-auto">
 
-      {/* Barra superior: Voltar + Exportar PDF */}
       <div className="flex items-center justify-between">
         <Link to="/pacientes" className="text-cyan-700 font-semibold hover:underline">
           &larr; Voltar
@@ -253,16 +257,13 @@ const handleExportPDF = () => {
         </button>
       </div>
 
-      {/* Seção capturada pelo html2canvas para gerar o PDF */}
       <div ref={printRef} className="bg-gray-50 p-4 mt-6 rounded-2xl">
 
-      {/* Card do paciente */}
 <div className="bg-white rounded-2xl shadow-md p-6 mb-6 border border-gray-100">
   <h2 className="text-2xl font-semibold text-cyan-800 mb-2">{patient.fullName}</h2>
   <p><span className="font-semibold">Convênio:</span> {patient.healthInsurance}</p>
   <p><span className="font-semibold">Alergias:</span> {patient.allergies}</p>
 
-  {/* Alerta visual de alergias — só aparece se o paciente tiver alergias cadastradas */}
   {patient.allergies && patient.allergies.trim() !== '' && (
     <div className="mt-4 flex items-center gap-2 bg-red-50 border border-red-300 text-red-700 rounded-xl px-4 py-3">
       <span className="text-lg">⚠️</span>
@@ -273,7 +274,6 @@ const handleExportPDF = () => {
   )}
 </div>
 
-        {/* Consultas */}
         <div className="bg-white rounded-2xl shadow-md p-6 mb-6 border border-gray-100">
           <div className="flex items-center justify-between mb-4">
             <h3 className="text-xl font-semibold text-cyan-700">Histórico de Consultas</h3>
@@ -328,7 +328,6 @@ const handleExportPDF = () => {
           )}
         </div>
 
-        {/* Exames */}
         <div className="bg-white rounded-2xl shadow-md p-6 border border-gray-100">
           <div className="flex items-center justify-between mb-4">
             <h3 className="text-xl font-semibold text-cyan-700">Histórico de Exames</h3>
